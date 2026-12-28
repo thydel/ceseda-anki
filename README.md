@@ -13,6 +13,8 @@ extraites par [SQL](https://github.com/thydel/ceseda/blob/main/src/ceseda.sql).
 Le JSON conserve notamment le numéro, la hiérarchie, le HTML original et les
 notes de chaque entrée.
 
+[Construire et mettre à jour la base LEGI SQLite](LEGI.md).
+
 ## Objectif
 
 - Une fiche par entrée du corpus, avec son numéro et son chemin au recto.

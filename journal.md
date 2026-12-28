@@ -1,3 +1,11 @@
+# 2026-12-28T20:51+01:00
+
+Reprise de la procédure historique d'installation de legi.py, récupération
+des archives de la DILA, construction et mise à jour de la base SQLite dans
+[LEGI.md](LEGI.md). L'espace de travail reste indépendant du dépôt Git,
+avec `/data/legi` par défaut. Les commandes proviennent des travaux
+précédents sous Debian 12 ; aucun téléchargement ni nouvel import effectué.
+
 # 2026-12-28T20:45+01:00
 
 Les sections du dialogue écrit suivent désormais la même convention que le
