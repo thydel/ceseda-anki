@@ -1,3 +1,34 @@
+# 2026-12-28T20:31+01:00
+
+## Import simplifié
+
+L'import précédent a introduit un commit de fusion à deux parents pour
+rattacher les deux historiques. Ce rattachement ne répondait pas à un besoin
+exprimé et a inutilement compliqué l'opération.
+
+Depuis le clone de `ceseda-anki` resté sur `main`, importer directement
+le `main` de `ceseda` sous un nouveau nom et publier la branche :
+
+```sh
+git fetch https://github.com/thydel/ceseda.git main:refs/heads/2026-12-28-a && git push -u origin 2026-12-28-a
+```
+
+Le refspec `main:refs/heads/2026-12-28-a` indique la branche source et la
+branche locale de destination. Le push ne s'exécute que si le fetch réussit ;
+`-u` configure le suivi de la branche distante.
+
+Les deux historiques restent indépendants. La fusion ultérieure avec
+`main` nécessite donc un traitement explicite ; cette limite est acceptable
+pour notre usage, dans lequel `main` ne reçoit que des états consolidés.
+
+Conserver la branche précédente, `2026-12-28`, pour comparer les deux
+approches. La commande simplifiée reste à tester par Thierry.
+
+## Principe de travail
+
+Commencer par la solution la plus simple, expliciter ses limites et ne
+complexifier que si elles sont inacceptables pour le besoin réel.
+
 # 2026-12-28T20:22+01:00
 
 Thierry a publié la branche `2026-12-28` (commit `38a74b8a`). Vérification
