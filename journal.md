@@ -1,3 +1,13 @@
+# 2026-12-28T21:04+01:00
+
+Création de la branche de travail `2026-12-28-b` depuis `main`, pour la tâche
+[json-001](tasks/json-001.md). Depuis la racine du clone principal, créer le
+worktree voisin associé à la nouvelle branche distante :
+
+```sh
+git fetch origin && git worktree add --track -b 2026-12-28-b ../ceseda-anki-2026-12-28-b origin/2026-12-28-b
+```
+
 # 2026-12-28T21:02+01:00
 
 Ouverture explicite de la tâche [json-001](tasks/json-001.md) dans le
