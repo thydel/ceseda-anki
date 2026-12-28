@@ -1,11 +1,20 @@
-# 2026-12-28T20:15+01:00
+# 2026-12-28T20:22+01:00
 
-Thierry effectue lui-même l'import et le push depuis son clone existant de
-`ceseda-anki`. Rester sur `main` ; la branche datée ne doit pas être ouverte
+Thierry a publié la branche `2026-12-28` (commit `38a74b8a`). Vérification
+sur GitHub : les deux parents sont bien `7047a419` et `f5c3a222`, et l'arbre
+est identique à celui de CESEDA (`4aba8625`). Import terminé ; ne pas relancer
+le premier bloc pour cette branche. Les contrôles ont été rendus explicites
+pour permettre une exécution ligne par ligne.
+
+## Import de la branche et de son historique
+
+Procédure d'import depuis un clone existant de `ceseda-anki`.
+ Rester sur `main` ; la branche datée ne doit pas être ouverte
 dans un autre worktree. Aucun hash n'est inscrit en dur.
 
-Exécuter le bloc depuis la racine du dépôt. Le sous-shell s'arrête à la
-première erreur et n'affecte pas les options du shell interactif.
+Exécuter depuis la racine du dépôt. Le sous-shell s'arrête à la première
+erreur et n'affecte pas les options du shell interactif. En exécution ligne
+par ligne, s'arrêter dès qu'une commande échoue ou affiche ERREUR.
 
 ```sh
 (
@@ -25,7 +34,7 @@ git show-ref --verify --quiet "refs/heads/$branch" || git branch --track "$branc
 old=$(git rev-parse "refs/heads/$branch")
 
 # Vérifier que la branche locale correspond à la branche distante.
-test "$old" = "$(git rev-parse "origin/$branch")"
+test "$old" = "$(git rev-parse "origin/$branch")" && echo "OK : branches synchronisées" || { echo "ERREUR : branches différentes" >&2; false; }
 
 # Rapatrier l'historique de ceseda/main, sans modifier les fichiers locaux.
 git fetch https://github.com/thydel/ceseda.git main
@@ -41,19 +50,42 @@ new=$(git commit-tree "$source^{tree}" -p "$old" -p "$source" -m 'Import complet
 git update-ref "refs/heads/$branch" "$new" "$old"
 
 # Vérifier que les fichiers importés sont identiques à ceux de ceseda.
-git diff --exit-code "$source" "$branch"
+git diff --exit-code "$source" "$branch" && echo "OK : arbres identiques" || { echo "ERREUR : arbres différents" >&2; false; }
 
 # Vérifier que l'intégralité de l'historique source est accessible.
-git merge-base --is-ancestor "$source" "$branch"
+git merge-base --is-ancestor "$source" "$branch" && echo "OK : historique source conservé" || { echo "ERREUR : historique incomplet" >&2; false; }
 
 # Publier uniquement la branche datée, sans modifier main ni forcer le push.
-git push origin "$branch"
+git diff --quiet "$source" "$branch" && git merge-base --is-ancestor "$source" "$branch" && git merge-base --is-ancestor "$old" "$branch" && git push origin "$branch" || { echo "ERREUR : contrôle ou push en échec" >&2; false; }
 )
 ```
 
-Le commit de fusion et les contrôles ont été retestés localement avec les
-hashes calculés dynamiquement. Le push reste à effectuer par Thierry.
 Le script ne bascule pas le répertoire de travail sur la branche importée.
+
+## Création du worktree parallèle
+
+Après l'import, depuis la racine du clone resté sur `main` :
+
+```sh
+# Désigner la branche de travail existante.
+branch=2026-12-28
+
+# Extraire cette branche dans un répertoire voisin, sans créer de branche.
+git worktree add "../ceseda-anki-$branch" "$branch"
+
+# Vérifier les chemins et les branches des arbres de travail.
+git worktree list
+```
+
+Les deux répertoires sont côte à côte : `ceseda-anki/` contient `main`,
+`ceseda-anki-2026-12-28/` contient la branche datée. Ils partagent les objets
+et l'historique Git, mais ont chacun leur arbre de travail et leur index.
+
+# 2026-12-28T20:15+01:00
+
+La procédure d'import a été adaptée à un clone existant, avec les hashes
+calculés dynamiquement et chaque commande commentée. Les contrôles locaux
+ont réussi. La version courante est présentée dans la section précédente.
 
 # 2026-12-28T20:03+01:00
 
