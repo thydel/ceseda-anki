@@ -1,7 +1,9 @@
 # 2026-12-28T20:45+01:00
 
 Les sections du dialogue écrit suivent désormais la même convention que le
-journal : horodatage ISO 8601, section la plus récente en tête.
+journal : horodatage ISO 8601, section la plus récente en tête. L'agent lit
+le début du dialogue en priorité. Les tâches explicites utilisent le registre
+`tasks.md` et, si nécessaire, les fiches dans `tasks/`.
 
 # 2026-12-28T20:41+01:00
 

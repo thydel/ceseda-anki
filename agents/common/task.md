@@ -3,9 +3,10 @@
 Créer une tâche uniquement à la demande explicite de Thierry.
 Le travail ordinaire relève du dialogue et du journal.
 
-Pour une tâche, inscrire dans `tasks.md` l'identifiant, l'objectif,
-le responsable (user, chatgpt ou codex) et l'état. Créer une fiche
-supplémentaire seulement si le périmètre ou les instructions le justifient.
+Le registre `tasks.md` contient l'identifiant, l'objectif, le responsable
+(user, chatgpt ou codex) et l'état de chaque tâche. Si une fiche détaillée est
+utile, la placer dans `tasks/<id>.md` et la référencer dans le registre.
+Créer le registre et le dossier au premier besoin, pas par anticipation.
 
 Indiquer les entrées, sorties et contrôles nécessaires à sa validation.
 Vérifier l'existant, reprendre les résultats valides, éviter les traitements
