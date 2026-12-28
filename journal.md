@@ -1,3 +1,14 @@
+# 2026-12-28T20:41+01:00
+
+Rénovation des directives pour les agents à partir de la branche importée
+`2026-12-28-a` : un point d'entrée `AGENTS.md` et quatre modules communs
+(dialogue, Markdown, journal, tâches). Le travail ordinaire ne crée plus
+de tâche ; les tâches sont explicites, le journal garde les traces utiles.
+
+Thierry choisit de conserver ce socle sur `main`, à lire et appliquer aux
+branches de travail sans le recopier systématiquement dans celles-ci. Les instructions propres aux anciens traitements
+CESEDA ne sont pas reprises : le nouveau deck sera produit sans LLM.
+
 # 2026-12-28T20:31+01:00
 
 ## Import simplifié
