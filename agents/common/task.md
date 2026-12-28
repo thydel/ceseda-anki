@@ -14,5 +14,6 @@ projet, sans dupliquer les journaux de tâches.
 Préciser les entrées, sorties et contrôles utiles à la tâche. Vérifier
 l'existant, reprendre les résultats valides et éviter les traitements
 répétés. Ne déclarer une tâche terminée qu'après ses contrôles.
+Dès qu'une tâche est terminée, mettre à jour son état dans `tasks.md`.
 
 Créer le registre et le dossier au premier besoin, pas par anticipation.

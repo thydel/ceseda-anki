@@ -1,3 +1,62 @@
+# 2026-12-28T21:24+01:00
+
+Clôture de la tâche [json-001](tasks/json-001.md) : production et contrôles
+validés par Thierry. Le registre est mis à jour. La directive
+[task.md](agents/common/task.md) impose désormais cette mise à jour à
+chaque clôture.
+
+## Publication sur main
+
+Thierry effectue la fusion. Depuis le worktree B, récupérer les corrections,
+puis versionner le JSON validé (s'il ne l'est pas déjà). Le CSV est généré
+par `make deck` et n'a pas besoin d'être versionné.
+
+```sh
+git pull --ff-only
+git add out/ceseda.{json,csv}
+git commit -m "Versionner le corpus JSON validé et le deck"
+git push
+```
+
+Depuis le worktree principal, sur `main`, avec un arbre de travail propre :
+
+```sh
+git pull --ff-only
+git fetch origin
+git merge origin/2026-12-28-b
+```
+
+Les deux branches ont modifié le début du journal. Un conflit sur
+`journal.md` est donc attendu ; le journal de B reprend aussi l'entrée
+spécifique à main du 28 décembre à 21:04. Si le journal est le seul fichier
+en conflit et qu'aucune nouvelle entrée n'a été ajoutée sur main, reprendre
+sa version de B pour conserver toutes les entrées :
+
+```sh
+git diff --name-only --diff-filter=U
+git restore --source=MERGE_HEAD --staged --worktree journal.md
+git commit --no-edit
+```
+
+Si d'autres conflits ou entrées apparaissent, les examiner avant de valider.
+Une fois la fusion terminée :
+
+```sh
+git push
+```
+
+# 2026-12-28T21:19+01:00
+
+Première génération intégrale du deck : `make deck` produit le CSV depuis
+le JSON existant, sans réinterroger SQLite. L'ancienne présentation du recto
+et les tags hiérarchiques sont repris. Le verso commence par le lien
+Légifrance, suivi du HTML d'origine sans troncature ni résumé.
+
+Test sur l'ancien corpus complet : 2 498 fiches, trois colonnes par ligne
+CSV logique, contenu HTML vérifié à l'identique après le lien, y compris
+l'annexe 10. L'import et l'affichage dans Anki restent à tester par Thierry
+sur le nouveau JSON. Voir le [README](README.md#production-du-deck).
+
 # 2026-12-28T21:04+01:00
 
 Création de la branche de travail `2026-12-28-b` depuis `main`, pour la tâche

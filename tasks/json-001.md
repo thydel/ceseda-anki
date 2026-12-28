@@ -1,3 +1,21 @@
+# 2026-12-28T21:18+01:00
+
+Thierry confirme l'exécution réussie de `make json` sur sa base réelle,
+le contrôle des identifiants (`true`) et une taille d'environ 4 Mo.
+L'annexe 10 atteint 272 856 caractères HTML, l'article L446-2 en compte
+24 085. Le JSON intégral peut être versionné ; son push reste à faire.
+
+# 2026-12-28T21:06+01:00
+
+Le Makefile comporte une unique cible `json`. Il utilise `LEGI_WORK`,
+lit la base en lecture seule et écrit dans `out/` du worktree.
+
+Tests locaux avec une sortie SQLite simulée : chemin paramétrable (y compris
+avec espace), conversion jq et conservation du JSON précédent en cas d'erreur.
+SQLite réel et corpus complet non testés ici. Thierry exécute `make json`
+puis les contrôles ci-dessous. Décider ensuite, selon sa taille, si le JSON
+produit doit être versionné ou rester un artefact local.
+
 # 2026-12-28T21:02+01:00
 
 ## Objectif
@@ -37,6 +55,6 @@ jq -r 'map({numero, longueur: ((.html // "") | length)}) | sort_by(.longueur) | 
 ```
 
 La longueur est exprimée en caractères HTML, balisage compris, pas en octets.
-Noter les résultats et publier le JSON dans la branche de travail après
-validation. La génération du deck viendra ensuite, sans troncature pour sa
+Noter les résultats ; ne publier le JSON qu'après décision sur son
+versionnement. La génération du deck viendra ensuite, sans troncature pour sa
 première version.
