@@ -13,8 +13,8 @@ par `make deck` et n'a pas besoin d'être versionné.
 
 ```sh
 git pull --ff-only
-git add out/ceseda.json
-git commit -m "Versionner le corpus JSON validé"
+git add out/ceseda.{json,csv}
+git commit -m "Versionner le corpus JSON validé et le deck"
 git push
 ```
 
