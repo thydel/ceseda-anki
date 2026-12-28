@@ -11,8 +11,17 @@ aucune mise à jour de la base ou conversion du HTML en texte brut.
 
 ## Espace de travail
 
-Proposition : créer `2026-12-28-b` depuis `main`, après validation par Thierry.
-Les branches importées restent des références inchangées.
+Thierry valide la branche `2026-12-28-b` issue de `main`. Les branches
+importées restent des références inchangées.
+
+Depuis le clone principal, après création de la branche distante :
+
+```sh
+git fetch origin
+git worktree add --track -b 2026-12-28-b ../ceseda-anki-2026-12-28-b origin/2026-12-28-b
+```
+
+Exécuter la suite depuis le nouveau worktree.
 
 ## Exécution et contrôles
 
@@ -22,6 +31,7 @@ Les branches importées restent des références inchangées.
 - Examiner la taille du JSON et les dix plus grands corps HTML.
 
 ```sh
+jq -e 'length > 0 and length == (map(.id) | unique | length) and all(.[]; (.id // "") != "")' out/ceseda.json
 du -h out/ceseda.json
 jq -r 'map({numero, longueur: ((.html // "") | length)}) | sort_by(.longueur) | reverse | .[:10][] | [.numero, .longueur] | @tsv' out/ceseda.json
 ```

@@ -3,7 +3,7 @@
 Ouverture explicite de la tâche [json-001](tasks/json-001.md) dans le
 [registre](tasks.md). Produire le JSON depuis la base SQLite existante,
 sans modifier l'espace LEGI. La production sera lancée par Thierry ; la
-branche de travail reste à choisir. Première version du deck sans troncature.
+branche de travail retenue est `2026-12-28-b`, issue de `main`. Première version du deck sans troncature.
 
 # 2026-12-28T21:00+01:00
 
