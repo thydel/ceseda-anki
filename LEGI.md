@@ -28,14 +28,14 @@ mkdir -p "$LEGI_WORK/tar"
 df -h "$LEGI_WORK"
 ```
 
-Cloner legi.py, sélectionner la révision utilisée lors du premier import,
-créer un environnement Python isolé et installer ses dépendances :
+Cloner la version courante de legi.py, créer un environnement Python isolé
+et installer ses dépendances :
 
 ```sh
 cd "$LEGI_WORK"
 git clone https://github.com/Legilibre/legi.py.git
 cd legi.py
-git checkout 3f29cf3640a6f837fdd83f7ab6d5661aac1d470d
+# Révision utilisée lors du premier import : 3f29cf3640a6f837fdd83f7ab6d5661aac1d470d
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
@@ -87,10 +87,12 @@ Le résultat se trouve dans `$LEGI_WORK/legi.sqlite`.
 
 ## Référence historique
 
-Le premier import du 18 décembre 2026, effectué avec la révision ci-dessus,
+Le premier import du 18 décembre 2026, effectué avec la révision indiquée
+en commentaire ci-dessus,
 a duré 3 h 52 min 46 s, pour 150 628 textes, jusqu'au repère
 `20261217-214803`. Ce repère est historique, pas un résultat attendu d'un
-nouvel import. Les archives disponibles aujourd'hui peuvent différer.
+nouvel import. Les archives disponibles aujourd'hui et la version courante de legi.py
+peuvent différer de celles utilisées alors.
 
 Voir le [journal initial](https://github.com/thydel/ceseda/blob/main/2026-12-19-chatgpt.md)
 et la [reconstitution de l'installation](https://github.com/thydel/ceseda/blob/main/2026-12-21-chatgpt.md).
