@@ -17,15 +17,16 @@ notes de chaque entrée.
 
 ## Production du JSON
 
-Depuis la racine du dépôt, avec SQLite et jq installés (`sudo apt install jq`
+Depuis la racine du dépôt, avec Make, SQLite et jq installés (`sudo apt install make sqlite3 jq`
 si nécessaire), et la base produite avec [LEGI.md](LEGI.md) :
 
 ```sh
-export LEGI_WORK="${LEGI_WORK:-/data/legi}"
-mkdir -p out
-(set -o pipefail; sqlite3 -bail -readonly -json "$LEGI_WORK/legi.sqlite" < src/ceseda.sql | jq -e 'map(.chemin |= fromjson) | select(length > 0)' > out/ceseda.json.tmp && mv out/ceseda.json.tmp out/ceseda.json)
+make json
 jq length out/ceseda.json
 ```
+
+Par défaut, `LEGI_WORK` vaut `/data/legi`. Pour un autre emplacement :
+`make json LEGI_WORK=/autre/chemin`.
 
 Le [SQL](src/ceseda.sql) est repris sans modification du dépôt CESEDA :
 il suit le sommaire officiel, conserve l'ordre du code et sélectionne les
