@@ -1,3 +1,15 @@
+# 2026-12-28T21:19+01:00
+
+Première génération intégrale du deck : `make deck` produit le CSV depuis
+le JSON existant, sans réinterroger SQLite. L'ancienne présentation du recto
+et les tags hiérarchiques sont repris. Le verso commence par le lien
+Légifrance, suivi du HTML d'origine sans troncature ni résumé.
+
+Test sur l'ancien corpus complet : 2 498 fiches, trois colonnes par ligne
+CSV logique, contenu HTML vérifié à l'identique après le lien, y compris
+l'annexe 10. L'import et l'affichage dans Anki restent à tester par Thierry
+sur le nouveau JSON. Voir le [README](README.md#production-du-deck).
+
 # 2026-12-28T21:02+01:00
 
 Ouverture explicite de la tâche [json-001](tasks/json-001.md) dans le

@@ -1,3 +1,10 @@
+# 2026-12-28T21:18+01:00
+
+Thierry confirme l'exécution réussie de `make json` sur sa base réelle,
+le contrôle des identifiants (`true`) et une taille d'environ 4 Mo.
+L'annexe 10 atteint 272 856 caractères HTML, l'article L446-2 en compte
+24 085. Le JSON intégral peut être versionné ; son push reste à faire.
+
 # 2026-12-28T21:06+01:00
 
 Le Makefile comporte une unique cible `json`. Il utilise `LEGI_WORK`,

@@ -44,13 +44,22 @@ variante tronquée sera produite au stade du deck : couper uniquement entre
 blocs HTML complets (un tableau reste entier ou est omis), avec un parseur,
 sans couper une chaîne HTML à une longueur arbitraire.
 
-## Objectif
+## Production du deck
 
-- Une fiche par entrée du corpus, avec son numéro et son chemin au recto.
-- Au verso, le texte intégral, de préférence en HTML, et un lien Légifrance.
-- Envisager une variante tronquée pour les textes exceptionnellement longs,
-  sans couper le balisage HTML ni perdre la version intégrale.
-- Générer un CSV importable dans Anki par un traitement déterministe, sans LLM.
+À partir du JSON déjà produit, sans SQLite ni LLM :
+
+```sh
+make deck
+```
+
+Importer `out/ceseda.csv` dans Anki (type de note Basique, premier champ
+recto, deuxième champ verso, troisième colonne tags). Les en-têtes du CSV
+indiquent le séparateur, le HTML, le deck et la colonne des tags.
+
+- Une fiche par article ou annexe, numéro et chemin au recto.
+- Au verso, lien Légifrance puis champ HTML intégral, sans troncature.
+- Tags issus de la partie, du livre et du titre, comme dans le deck précédent.
+- Les notes du champ `nota` restent dans le JSON source.
 
 Le corpus est un instantané : le texte officiel applicable reste la référence.
 
