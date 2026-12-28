@@ -1,3 +1,14 @@
+# 2026-12-28T21:00+01:00
+
+Reprise à l'identique du SQL d'extraction dans `src/ceseda.sql`. La procédure
+de production du JSON intégral est documentée dans le README : lecture seule
+de la base SQLite, conversion du chemin en tableau par jq, conservation du HTML
+et des notes. Suppression du besoin de textualiser les articles.
+
+Le filtre jq a été vérifié sur un exemple et sur une entrée vide. La base LEGI
+n'est pas disponible ici : Thierry rejouera l'extraction complète.
+La troncature HTML éventuelle reste une étape de fabrication du deck.
+
 # 2026-12-28T20:51+01:00
 
 Reprise de la procédure historique d'installation de legi.py, récupération
